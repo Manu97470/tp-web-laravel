@@ -1,6 +1,5 @@
 @extends('layouts.app')
 @section('titre', "Tableau de bord")
-@section('username', $username)
 @section('content')
 <main class="dashboard-content">
             <header>
