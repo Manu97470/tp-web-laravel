@@ -5,6 +5,8 @@ namespace Database\Seeders;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
+use App\Models\Project;
+
 
 class ProjectSeeder extends Seeder
 {
@@ -36,7 +38,11 @@ class ProjectSeeder extends Seeder
                 'updated_at' => now(),
             ],
         ];
-
-        DB::table('projects')->insert($projects);
+        
+        foreach ($projects as $project) {
+            $new_project = Project::create($project);
+            $new_project->users()->attach(random_int(11,12));
+        }
+        
     }
 }

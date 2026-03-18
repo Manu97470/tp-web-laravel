@@ -13,7 +13,12 @@ class Project extends Model
         "client"
     ];
 
-    public function tickets() {
+    public function tickets()
+    {
         return $this->hasMany(Ticket::class);
+    }
+    public function users()
+    {
+        return $this->belongsToMany(User::class);
     }
 }

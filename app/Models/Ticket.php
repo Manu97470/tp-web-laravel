@@ -19,7 +19,8 @@ class Ticket extends Model
     {
         return $this->belongsToMany(User::class);
     }
-    public function project() {
+    public function project()
+    {
         return $this->belongsTo(Project::class);
     }
 }
