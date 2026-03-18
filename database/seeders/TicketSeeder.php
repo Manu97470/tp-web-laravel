@@ -21,6 +21,7 @@ class TicketSeeder extends Seeder
                 'priority' => 'high',
                 'status' => 'open',
                 'facturable' => 'non',
+                'project_id' => 0,
             ],
             [
                 'title' => 'Bug affichage page dashboard',
@@ -28,6 +29,8 @@ class TicketSeeder extends Seeder
                 'priority' => 'medium',
                 'status' => 'in_progress',
                 'facturable' => 'oui',
+                'project_id' => 0,
+
             ],
             [
                 'title' => 'Ajout filtre date sur tickets',
@@ -35,11 +38,36 @@ class TicketSeeder extends Seeder
                 'priority' => 'low',
                 'status' => 'closed',
                 'facturable' => 'non',
+                'project_id' => 0,
+            ],
+            [
+                'title' => 'j\'ai plus d\'inspi',
+                'description' => 'Demaune desci',
+                'priority' => 'low',
+                'status' => 'closed',
+                'facturable' => 'oui',
+                'project_id' => 0,
+            ],
+            [
+                'title' => 'ticket 5',
+                'description' => 'desc ticket 5',
+                'priority' => 'high',
+                'status' => 'open',
+                'facturable' => 'non',
+                'project_id' => 0,
             ],
         ];
-
+        $i = 0;
         foreach ($tickets as $ticket) {
-            Ticket::create($ticket);
+            $ticket['project_id'] = ($i % 3) + 1;
+            $new_ticket = Ticket::create($ticket);
+            $new_ticket->users()->attach(($i % 2) + 11);
+
+
+
+            // $ticket->project()->attach(($i % 3));
+
+            $i++;
         }
     }
 }

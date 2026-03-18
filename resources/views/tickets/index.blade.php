@@ -17,7 +17,7 @@
                             <th>Statut</th>
                             <th>Priorité</th>
                             <th>Type</th>
-                            <th>Temps passé</th>
+                            <th>Projet</th>
                             <th>Actions</th>
 
                         </tr>
@@ -31,8 +31,8 @@
                                 <td><a href="{{route('tickets.show', ['id' => $ticketObj->id])}}"><strong>{{ trim($ticketObj->title) }}</strong></a></td>
                                 <td><span class="ticket-badge {{ $ticketObj->status }}">{{ $ticketObj->status }}</span></td>
                                 <td><span class="ticket-priority {{ $ticketObj->priority }}">{{ $ticketObj->priority }}</span></td>
-                                <td><span class="ticket-tag-type {{ $ticketObj->type }}">{{ $ticketObj->type }}</span></td>
-                                <td><span class="ticket-time-spent">{{--  --}}</span></td>
+                                <td><span class="ticket-tag-type {{ $ticketObj->facturable }}">{{ $ticketObj->facturable }}</span></td>
+                                <td><span class="ticket-time-spent">{{$ticketObj->project->title}}</span></td>
 
                                 <td>
                                     <form method="POST" action="{{ route('tickets.destroy', ['id' => $ticketObj->id]) }}">

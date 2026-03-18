@@ -11,10 +11,10 @@ class DashboardController extends Controller
     
     public function index()
     {
-        $username = Auth::user()->name;
+        $userId = Auth::user()->id;
         //dump($username);
-        $ticketTotal = 10; // Placeholder for total tickets, replace with actual logic
-        
-        return view('dashboard', ['username' => $username, 'totalTickets' => $ticketTotal]);
+        $tickets = Auth::user()->tickets()->get(); // Placeholder for total tickets, replace with actual logic
+        $ticketTotal = count($tickets);
+        return view('dashboard', ['tickets' => $tickets, 'totalTickets' => $ticketTotal]);
     }
 }

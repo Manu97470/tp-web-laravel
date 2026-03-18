@@ -18,6 +18,7 @@ return new class extends Migration
             $table->string('priority');
             $table->string('status');
             $table->string('facturable');
+            $table->foreignId('project_id')->constrained()->cascadeOnDelete();
             $table->timestamps();
         });
     }

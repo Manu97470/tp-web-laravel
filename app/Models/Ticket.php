@@ -14,7 +14,12 @@ class Ticket extends Model
         "status",
         "facturable"
     ];
-    public function tickets() {
-        return $this->hasMany(Ticket::class);
+
+    public function users()
+    {
+        return $this->belongsToMany(User::class);
+    }
+    public function project() {
+        return $this->belongsTo(Project::class);
     }
 }

@@ -32,14 +32,23 @@
                         </tr>
                     </thead>
                     <tbody>
+                        @foreach ($tickets as $ticket)
                         <tr>
+                            
+                                <td>{{ $ticket->title }}</td>
+                                <td>{{"indeterminé"}}</td>
+                                <td>{{ $ticket->status }}</td>
+                                
+                            
                             <?php /*
                             {{--<?php foreach ($ticketslist as $ticket): ?>
                                 <td><a href="ticket-detail.php?id=<?= $ticket['id'] ?>"><?= $ticket['titre'] ?></a></td>
                                 <td><?= $ticket['type'] ?></td>
                                 <td><span class="badge <?= $ticket['statut'] === 'Terminé' ? 'success' : ($ticket['statut'] === 'En cours' ? 'warning' : 'danger') ?>"><?= $ticket['statut'] ?></span></td>
                             <?php endforeach; ?>-->--}}*/?>
+
                         </tr>
+                        @endforeach
                     </tbody>
                 </table>
             </section>

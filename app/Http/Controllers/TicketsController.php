@@ -4,12 +4,15 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Ticket;
+use Illuminate\Support\Facades\Auth;
 
 class TicketsController extends Controller
 {
     public function index()
     {
-        $ticketslist = Ticket::all(); // Replace with actual database retrieval logic
+        $ticketslist = Auth::user()->tickets()->get();
+        
+        //dd($ticketslist); // Replace with actual database retrieval logic
         return view('tickets.index', ['ticketslist' => $ticketslist]);
     }
     public function create()
@@ -26,8 +29,9 @@ class TicketsController extends Controller
             'status' => 'required|in:open,in_progress,closed',
             'facturable' => 'required|in:included,facturable',
         ]);
-       
+        $userId = Auth::user()->id;
         $ticket = Ticket::create($validatedData);
+        $ticket->users()->attach($userId);
         // Here you would typically save the ticket to the database
         // For example:
         // Ticket::create($validatedData);
@@ -39,7 +43,7 @@ class TicketsController extends Controller
     public function destroy($id)
     {
         $ticket = Ticket::findOrFail($id);
-        $ticket->delete();
+        $ticket->users()->detach(Auth::user()->id);
 
         return redirect()->route('tickets.index');
     }
@@ -47,6 +51,7 @@ class TicketsController extends Controller
     public function show($id)
     {
         $ticket = Ticket::findOrFail($id);
+        
         return view('tickets.show', ['ticket' => $ticket]);
     }
 
