@@ -14,4 +14,7 @@ class Ticket extends Model
         "status",
         "facturable"
     ];
+    public function tickets() {
+        return $this->hasMany(Ticket::class);
+    }
 }

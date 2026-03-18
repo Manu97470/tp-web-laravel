@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('layout.nav')
 @section('titre', "Tableau de bord")
 @section('content')
 <main class="dashboard-content">

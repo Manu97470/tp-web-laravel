@@ -6,9 +6,12 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\TicketsController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', [DashboardController::class, 'index'])->name('dashboard.index');
+Route::get('/',function() {
+    return redirect(route('dashboard.index',301));
+});
+Route::get('/dashboard',[DashboardController::class, 'index'] )->middleware(['auth', 'verified'])->name('dashboard.index');
 
-Route::get('/dashboard', [DashboardController::class, 'index'])->middleware(['auth', 'verified'])->name('dashboard.index');
+//Route::get('/dashboard', [DashboardController::class, 'index'])->middleware(['auth', 'verified'])->name('dashboard.index');
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
@@ -27,3 +30,4 @@ Route::middleware('auth')->group(function () {
     Route::put('/tickets/{id}', [TicketsController::class, 'update'])->name('tickets.update');
     Route::post('/tickets/create', [TicketsController::class, 'store'])->name('tickets.store');
 });
+
