@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('layout.nav')
 @section('titre', "Tickets")
 @section('content')
 <div class="ticket-main-content">
@@ -28,15 +28,16 @@
 
                             <tr>
                                 
-                                <td><a href="{{ route('ticket-detail', ['id' => $ticketObj['id']]) }}"><strong>{{ trim($ticketObj['titre']) }}</strong></a></td>
-                                <td><span class="ticket-badge {{ $ticketObj['statut'] }}">{{ $ticketObj['statut'] }}</span></td>
-                                <td><span class="ticket-priority {{ $ticketObj['priorite'] }}">{{ $ticketObj['priorite'] }}</span></td>
-                                <td><span class="ticket-tag-type {{ $ticketObj['type'] }}">{{ $ticketObj['type'] }}</span></td>
-                                <td><span class="ticket-time-spent">{{ $ticketObj['temps_estime'] }}</span></td>
+                                <td><a href="{{route('tickets.show', ['id' => $ticketObj->id])}}"><strong>{{ trim($ticketObj->title) }}</strong></a></td>
+                                <td><span class="ticket-badge {{ $ticketObj->status }}">{{ $ticketObj->status }}</span></td>
+                                <td><span class="ticket-priority {{ $ticketObj->priority }}">{{ $ticketObj->priority }}</span></td>
+                                <td><span class="ticket-tag-type {{ $ticketObj->type }}">{{ $ticketObj->type }}</span></td>
+                                <td><span class="ticket-time-spent">{{--  --}}</span></td>
 
                                 <td>
-                                    <form method="POST" action="{{ route('delete-ticket', ['id' => $ticketObj['id']]) }}">
+                                    <form method="POST" action="{{ route('tickets.destroy', ['id' => $ticketObj->id]) }}">
                                         @csrf
+                                        @method('DELETE')
                                         <button type="submit" class="ticket-btn-delete">Supprimer</button>
                                     </form>
                                 </td>

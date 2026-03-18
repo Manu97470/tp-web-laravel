@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('layout.nav')
 @section('titre', "Création de Ticket")
 @section('content')
 <div class="ticket-form-main-ticket-content">
@@ -9,7 +9,8 @@
             <div class="ticket-form-ticket-card">
                 <form method="POST" class="ticket-form" id="form" action ="{{ route('tickets.store') }}">
                     @csrf
-                    <input type="hidden" name="user_id" value="{{$user_id}}">
+                    <input type="hidden" name="status" value="open">
+                    <input type="hidden" name="user_id" value="{{--  --}}">
                     <div class="ticket-form-form-group">
                         <label for="title">Titre du ticket</label>
                         <input type="text" id="title" name="title" placeholder="Ex: Bug connexion BDD" required>
@@ -19,15 +20,15 @@
                         <div class="ticket-form-form-group">
                             <label for="priority">Priorité</label>
                             <select id="priority" name="priority">
-                                <option value="basse">Basse</option>
-                                <option value="moyenne">Moyenne</option>
-                                <option value="haute">Haute / Urgente</option>
+                                <option value="low">Basse</option>
+                                <option value="medium">Moyenne</option>
+                                <option value="high">Haute / Urgente</option>
                             </select>
                         </div>
                         <div class="ticket-form-form-group">
                             <label for="type">Type de facturation</label>
-                            <select id="type" name="type">
-                                <option value="inclus">Inclus (Gratuit)</option>
+                            <select id="type" name="facturable">{{-- le nom change pour la bbd sinon je oids tout changer et j'i aps envie --}}
+                                <option value="included">Inclus (Gratuit)</option>
                                 <option value="facturable">Facturable</option>
                             </select>
                         </div>
@@ -60,7 +61,7 @@
                     </div>
 
                     <div class="ticket-form-form-actions">
-                        <a href="tickets.php" class="ticket-btn-cancel">Annuler</a>
+                        <a href="{{ route('tickets.index') }}" class="ticket-btn-cancel">Annuler</a>
                         <button type="submit" class="ticket-btn-submit">Créer le ticket</button>
                     </div>
                 </form>

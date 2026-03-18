@@ -10,7 +10,7 @@ class LoginController extends Controller
 {
     public function index()
     {
-        return redirect()->route('login.form', [], 301);
+        return redirect()->route('', [], 301);
     }
 
     public function showLoginForm()

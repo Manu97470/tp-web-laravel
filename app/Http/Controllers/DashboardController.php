@@ -8,7 +8,7 @@ class DashboardController extends Controller
 {
     public function index()
     {
-        $username = session('username');
+        $username = "USZENAME";
         //dump($username);
         $ticketTotal = 10; // Placeholder for total tickets, replace with actual logic
         

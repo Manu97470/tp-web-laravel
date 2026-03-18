@@ -7,28 +7,68 @@ use App\Models\Ticket;
 
 class TicketsController extends Controller
 {
-    public function index() {
-        $ticketslist = Ticket::getAllTickets(); // Replace with actual database retrieval logic
-        return view('tickets', ['ticketslist' => $ticketslist]);
+    public function index()
+    {
+        $ticketslist = Ticket::all(); // Replace with actual database retrieval logic
+        return view('tickets.index', ['ticketslist' => $ticketslist]);
     }
-    public function create() {
-        $user_id = session('user_id');
-        return view('tickets-form', ['user_id' => $user_id]);
+    public function create()
+    {
+        return view('tickets.create');
     }
-    public function store(Request $request) {
-        // Validate the request data
+    public function store(Request $request)
+    {
+
         $validatedData = $request->validate([
             'title' => 'required|string|max:255',
             'description' => 'required|string',
-            'user_id' => 'required|integer',
+            'priority' => 'required|in:low,medium,high',
+            'status' => 'required|in:open,in_progress,closed',
+            'facturable' => 'required|in:included,facturable',
         ]);
-
+       
+        $ticket = Ticket::create($validatedData);
         // Here you would typically save the ticket to the database
         // For example:
-        Ticket::create($validatedData);
+        // Ticket::create($validatedData);
 
         // Redirect back to the tickets list with a success message
-        return redirect()->route('tickets')->with('success', 'Ticket created successfully!');
+        return redirect()->route('tickets.index');
     }
-    
+
+    public function destroy($id)
+    {
+        $ticket = Ticket::findOrFail($id);
+        $ticket->delete();
+
+        return redirect()->route('tickets.index');
+    }
+
+    public function show($id)
+    {
+        $ticket = Ticket::findOrFail($id);
+        return view('tickets.show', ['ticket' => $ticket]);
+    }
+
+    public function edit($id)
+    {
+        $ticket = Ticket::findOrFail($id);
+        return view('tickets.edit', ['ticket' => $ticket]);
+    }
+
+    public function update(Request $request, $id) {
+        $ticket = Ticket::findOrFail($id);
+            ;
+
+        $validatedData = request()->validate([
+            'title' => 'required|string|max:255',
+            'description' => 'required|string',
+            'priority' => 'required|in:low,medium,high',
+            'status' => 'required|in:open,in_progress,closed',
+            'facturable' => 'required|in:included,facturable',
+        ]);
+        $ticket->update($validatedData);
+
+        return redirect()->route('tickets.show', ['id' => $ticket->id]);
+    }
 }
