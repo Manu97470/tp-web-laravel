@@ -10,10 +10,15 @@ class TicketsController extends Controller
 {
     public function index()
     {
-        $ticketslist = Auth::user()->tickets()->get();
-        
+        $user = Auth::user();
+        $ticketslist = $user->tickets()->with('project')->get();
+        $projects = $user->projects()->get();
+
         //dd($ticketslist); // Replace with actual database retrieval logic
-        return view('tickets.index', ['ticketslist' => $ticketslist]);
+        return view('tickets.index', [
+            'ticketslist' => $ticketslist,
+            'projects' => $projects,
+        ]);
     }
     public function create()
     {
@@ -27,7 +32,7 @@ class TicketsController extends Controller
             'description' => 'required|string',
             'priority' => 'required|in:low,medium,high',
             'status' => 'required|in:open,in_progress,closed',
-            'facturable' => 'required|in:included,facturable',
+            'facturable' => 'required|boolean',
         ]);
         $userId = Auth::user()->id;
         $ticket = Ticket::create($validatedData);
@@ -51,7 +56,7 @@ class TicketsController extends Controller
     public function show($id)
     {
         $ticket = Ticket::findOrFail($id);
-        
+
         return view('tickets.show', ['ticket' => $ticket]);
     }
 
@@ -61,19 +66,128 @@ class TicketsController extends Controller
         return view('tickets.edit', ['ticket' => $ticket]);
     }
 
-    public function update(Request $request, $id) {
-        $ticket = Ticket::findOrFail($id);
-            ;
+    public function update(Request $request, $id)
+    {
+        $ticket = Ticket::findOrFail($id);;
 
         $validatedData = request()->validate([
             'title' => 'required|string|max:255',
             'description' => 'required|string',
             'priority' => 'required|in:low,medium,high',
             'status' => 'required|in:open,in_progress,closed',
-            'facturable' => 'required|in:included,facturable',
+            'facturable' => 'required|boolean',
         ]);
         $ticket->update($validatedData);
 
         return redirect()->route('tickets.show', ['id' => $ticket->id]);
+    }
+
+    public function storeApi(Request $request)
+    {
+        $user = Auth::user();
+
+        if (! $user) {
+            return response()->json([
+                'message' => 'Utilisateur non authentifie.',
+            ], 401);
+        }
+
+        $validatedData = $request->validate([
+            'title' => 'required|string|max:255',
+            'description' => 'required|string',
+            'project_id' => 'required|integer|exists:projects,id',
+            'priority' => 'required|in:low,medium,high',
+            'facturable' => 'required|boolean',
+        ]);
+
+        $project = $user->projects()->where('projects.id', $validatedData['project_id'])->first();
+
+        if (! $project) {
+            return response()->json([
+                'message' => 'Le projet selectionne n appartient pas a cet utilisateur.',
+            ], 422);
+        }
+
+        $ticket = Ticket::create([
+            'title' => $validatedData['title'],
+            'description' => $validatedData['description'],
+            'priority' => $validatedData['priority'],
+            'status' => 'open',
+            'facturable' => $validatedData['facturable'],
+            'project_id' => $project->id,
+        ]);
+
+        $ticket->users()->attach($user->id);
+
+        return response()->json([
+            'message' => 'Ticket cree avec succes.',
+            'ticket' => $ticket,
+        ], 201);
+    }
+
+    public function indexApi(Request $request)
+    {
+        $user = Auth::user();
+
+        if (! $user) {
+            return response()->json([
+                'message' => 'Utilisateur non authentifie.',
+            ], 401);
+        }
+
+        $ticketsQuery = $user->tickets()->with('project');
+
+        if ($request->has('facturable')) {
+            $facturableValue = $request->query('facturable');
+
+            if ($facturableValue === '1' || $facturableValue === '0') {
+                $ticketsQuery->where('facturable', $facturableValue === '1');
+            }
+        }
+
+        if ($request->has('status')) {
+            $statusValue = $request->query('status');
+
+            if ($statusValue === 'open' || $statusValue === 'closed') {
+                $ticketsQuery->where('status', $statusValue);
+            }
+        }
+
+        if ($request->has('priority')) {
+            $priorityValue = $request->query('priority');
+
+            if ($priorityValue === 'low' || $priorityValue === 'medium' || $priorityValue === 'high') {
+                $ticketsQuery->where('priority', $priorityValue);
+            }
+        }
+
+        return response()->json([
+            'tickets' => $ticketsQuery->get(),
+        ]);
+    }
+
+    public function deleteApi($id)
+    {
+        $user = Auth::user();
+
+        if (! $user) {
+            return response()->json([
+                'message' => 'Utilisateur non authentifie.',
+            ], 401);
+        }
+
+        $ticket = $user->tickets()->where('tickets.id', $id)->first();
+
+        if (! $ticket) {
+            return response()->json([
+                'message' => 'Ticket introuvable.',
+            ], 404);
+        }
+
+        $ticket->users()->detach($user->id);
+
+        return response()->json([
+            'message' => 'Ticket supprime avec succes.',
+        ]);
     }
 }

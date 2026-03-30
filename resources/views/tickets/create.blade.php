@@ -28,8 +28,8 @@
                         <div class="ticket-form-form-group">
                             <label for="type">Type de facturation</label>
                             <select id="type" name="facturable">{{-- le nom change pour la bbd sinon je oids tout changer et j'i aps envie --}}
-                                <option value="included">Inclus (Gratuit)</option>
-                                <option value="facturable">Facturable</option>
+                                <option value="0">Non</option>
+                                <option value="1">Oui</option>
                             </select>
                         </div>
                     </div>

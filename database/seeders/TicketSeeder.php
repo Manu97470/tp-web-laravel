@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
+use App\Models\Project;
 use App\Models\Ticket;
 
 class TicketSeeder extends Seeder
@@ -14,60 +15,59 @@ class TicketSeeder extends Seeder
      */
     public function run(): void
     {
+        $projectIds = Project::query()->pluck('id')->all();
+
+        if (empty($projectIds)) {
+            return;
+        }
+
         $tickets = [
             [
                 'title' => 'Impossible de se connecter',
                 'description' => 'L’utilisateur reçoit un message d’erreur lors de la connexion.',
                 'priority' => 'high',
                 'status' => 'open',
-                'facturable' => 'non',
-                'project_id' => 0,
+                'facturable' => false,
             ],
             [
                 'title' => 'Bug affichage page dashboard',
                 'description' => 'Le tableau de bord ne se charge pas correctement sur mobile.',
                 'priority' => 'medium',
-                'status' => 'in_progress',
-                'facturable' => 'oui',
-                'project_id' => 0,
-
+                'status' => 'open',
+                'facturable' => true,
             ],
             [
                 'title' => 'Ajout filtre date sur tickets',
                 'description' => 'Demande d’ajout du filtre par date dans la liste des tickets.',
                 'priority' => 'low',
                 'status' => 'closed',
-                'facturable' => 'non',
-                'project_id' => 0,
+                'facturable' => false,
             ],
             [
                 'title' => 'j\'ai plus d\'inspi',
                 'description' => 'Demaune desci',
                 'priority' => 'low',
                 'status' => 'closed',
-                'facturable' => 'oui',
-                'project_id' => 0,
+                'facturable' => true,
             ],
             [
                 'title' => 'ticket 5',
                 'description' => 'desc ticket 5',
                 'priority' => 'high',
                 'status' => 'open',
-                'facturable' => 'non',
-                'project_id' => 0,
+                'facturable' => false,
             ],
         ];
-        $i = 0;
+
         foreach ($tickets as $ticket) {
-            $ticket['project_id'] = ($i % 3) + 1;
+            $projectId = $projectIds[array_rand($projectIds)];
+            $ticket['project_id'] = $projectId;
             $new_ticket = Ticket::create($ticket);
-            $new_ticket->users()->attach(($i % 2) + 11);
+            $projectUserIds = Project::find($projectId)?->users()->pluck('users.id')->all() ?? [];
 
-
-
-            // $ticket->project()->attach(($i % 3));
-
-            $i++;
+            if (! empty($projectUserIds)) {
+                $new_ticket->users()->attach($projectUserIds[array_rand($projectUserIds)]);
+            }
         }
     }
 }

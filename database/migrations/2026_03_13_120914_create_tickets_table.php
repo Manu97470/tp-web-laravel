@@ -15,9 +15,9 @@ return new class extends Migration
             $table->id();
             $table->string('title');
             $table->string('description');
-            $table->string('priority');
-            $table->string('status');
-            $table->string('facturable');
+            $table->enum('priority', ['low', 'medium', 'high'])->default('low');
+            $table->enum('status', ['open', 'in_progress', 'closed'])->default('open');
+            $table->boolean('facturable')->default(false);
             $table->foreignId('project_id')->constrained()->cascadeOnDelete();
             $table->timestamps();
         });

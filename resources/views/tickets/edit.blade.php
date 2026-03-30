@@ -25,8 +25,8 @@
         <div>
             <label for="type">Type de facturation</label>
             <select id="type" name="facturable">
-                <option value="included" {{ $ticket->facturable == 'included' ? 'selected' : '' }}>Inclus (Gratuit)</option>
-                <option value="facturable" {{ $ticket->facturable == 'facturable' ? 'selected' : '' }}>Facturable</option>
+                <option value="0" {{ ! $ticket->facturable ? 'selected' : '' }}>Non</option>
+                <option value="1" {{ $ticket->facturable ? 'selected' : '' }}>Oui</option>
             </select>
         </div>
 

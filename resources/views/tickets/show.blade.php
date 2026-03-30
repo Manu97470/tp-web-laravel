@@ -4,7 +4,7 @@
 <div class="ticket-details-main-ticket-content">
             <h1 class="ticket-details-header-with-actions">
                 {{ $ticket->title }}
-                <form method="POST" action="{{route('tickets.destroy',['id' => $ticket->id])}}">
+                <form method="POST" action="{{route('tickets.destroy',['id' => $ticket->id])}}" data-api-delete-url="{{ route('api.tickets.destroy', ['id' => $ticket->id]) }}">
                     @csrf
                     @method('DELETE')
                     <input type="hidden" name="id" value="{{ $ticket->id }}">
@@ -25,7 +25,7 @@
                     </div>
 
                     <div class="ticket-details-details-grid">
-                        <p><strong>Type :</strong> <span class="ticket-details-tag-type billable">{{ $ticket->facturable }}</span></p>
+                        <p><strong>Type :</strong> <span class="ticket-details-tag-type billable">{{ $ticket->facturable ? 'Oui' : 'Non' }}</span></p>
                         <p><strong>Temps estimé :</strong>  ?></p>
                         <p><strong>Temps écoulé :</strong> 4 jours</p>
                     </div>
@@ -38,3 +38,4 @@
                 </div>
             </div>
 </div>
+<script src="{{ asset('js/delete-ticket.js') }}" defer></script>

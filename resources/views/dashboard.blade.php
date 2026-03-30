@@ -36,7 +36,7 @@
                         <tr>
                             
                                 <td>{{ $ticket->title }}</td>
-                                <td>{{"indeterminé"}}</td>
+                                <td>{{ $ticket->project->title }}</td>
                                 <td>{{ $ticket->status }}</td>
                                 
                             
@@ -54,4 +54,3 @@
             </section>
         </main>
 @endsection
-
