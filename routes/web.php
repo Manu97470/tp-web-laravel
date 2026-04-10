@@ -33,6 +33,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/tickets/create', [TicketsController::class, 'store'])->name('tickets.store');
     Route::get('/projects', [ProjectsController::class, 'index'])->name('projects.index');
     Route::get('/projects/{id}', [ProjectsController::class, 'show'])->name('projects.show');
+    Route::delete('/projects/{id}/leave', [ProjectsController::class, 'leave'])->name('projects.leave');
     Route::get('/settings', [SettingsController::class, 'index'])->name('settings.index');
     Route::put('/settings/password', [SettingsController::class, 'updatePassword'])->name('settings.password.update');
 });

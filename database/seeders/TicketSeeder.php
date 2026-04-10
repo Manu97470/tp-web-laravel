@@ -16,6 +16,12 @@ class TicketSeeder extends Seeder
     public function run(): void
     {
         $projectIds = Project::query()->pluck('id')->all();
+        $ticketUserMap = [
+            2 => [11, 12],
+            3 => [11],
+            4 => [11, 12],
+            5 => [12],
+        ];
 
         if (empty($projectIds)) {
             return;
@@ -63,10 +69,9 @@ class TicketSeeder extends Seeder
             $projectId = $projectIds[array_rand($projectIds)];
             $ticket['project_id'] = $projectId;
             $new_ticket = Ticket::create($ticket);
-            $projectUserIds = Project::find($projectId)?->users()->pluck('users.id')->all() ?? [];
 
-            if (! empty($projectUserIds)) {
-                $new_ticket->users()->attach($projectUserIds[array_rand($projectUserIds)]);
+            if (array_key_exists($new_ticket->id, $ticketUserMap)) {
+                $new_ticket->users()->attach($ticketUserMap[$new_ticket->id]);
             }
         }
     }

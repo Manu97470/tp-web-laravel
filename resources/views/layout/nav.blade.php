@@ -20,18 +20,16 @@
             </ul>
 
             <div class="user-info">
-                <a href="profile.php" style="text-decoration: none; color: inherit;">{{Auth::user()->name}}</a>
+                <a href="profile.php">{{Auth::user()->name}}</a>
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
                     <button class="logout-btn" type="submit">Déconnexion</button>
                 </form>
             </div>
         </nav>
-
-        
-            
+        <main class="content-shell">
 @yield('content')
-           
+        </main>
     </div>
 </body>
 

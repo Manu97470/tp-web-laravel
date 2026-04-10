@@ -55,7 +55,7 @@ class TicketsController extends Controller
 
     public function show($id)
     {
-        $ticket = Ticket::findOrFail($id);
+        $ticket = Ticket::with('users')->findOrFail($id);
 
         return view('tickets.show', ['ticket' => $ticket]);
     }
@@ -149,7 +149,7 @@ class TicketsController extends Controller
                     ], 404);
                 }
 
-                $ticketsQuery->where('project_id', $project->id);
+                $ticketsQuery = $project->tickets()->with('project');
             }
         }
 
@@ -177,8 +177,25 @@ class TicketsController extends Controller
             }
         }
 
+        $tickets = $ticketsQuery->get()->map(function ($ticket) use ($user) {
+            return [
+                'id' => $ticket->id,
+                'title' => $ticket->title,
+                'description' => $ticket->description,
+                'priority' => $ticket->priority,
+                'status' => $ticket->status,
+                'facturable' => $ticket->facturable,
+                'project' => $ticket->project ? [
+                    'id' => $ticket->project->id,
+                    'title' => $ticket->project->title,
+                ] : null,
+                'has_access' => $ticket->users()->where('users.id', $user->id)->exists(),
+                'users_count' => $ticket->users()->count(),
+            ];
+        });
+
         return response()->json([
-            'tickets' => $ticketsQuery->get(),
+            'tickets' => $tickets,
         ]);
     }
 
@@ -216,6 +233,55 @@ class TicketsController extends Controller
         ]);
     }
 
+    public function joinApi($id)
+    {
+        $user = Auth::user();
+
+        if (! $user) {
+            return response()->json([
+                'message' => 'Utilisateur non authentifie.',
+            ], 401);
+        }
+
+        $ticket = Ticket::with('project')->find($id);
+
+        if (! $ticket) {
+            return response()->json([
+                'message' => 'Ticket introuvable.',
+            ], 404);
+        }
+
+        $project = $user->projects()->where('projects.id', $ticket->project_id)->first();
+
+        if (! $project) {
+            return response()->json([
+                'message' => 'Vous ne pouvez pas rejoindre un ticket hors de vos projets.',
+            ], 403);
+        }
+
+        if ($ticket->status === 'closed') {
+            return response()->json([
+                'message' => 'Impossible de rejoindre un ticket ferme.',
+            ], 403);
+        }
+
+        $alreadyJoined = $ticket->users()->where('users.id', $user->id)->exists();
+
+        if (! $alreadyJoined) {
+            $ticket->users()->attach($user->id);
+        }
+
+        return response()->json([
+            'message' => $alreadyJoined
+                ? 'Vous etes deja associe a ce ticket.'
+                : 'Ticket rejoint avec succes.',
+            'ticket' => [
+                'id' => $ticket->id,
+                'has_access' => true,
+            ],
+        ]);
+    }
+
     public function deleteApi($id)
     {
         $user = Auth::user();
@@ -238,6 +304,45 @@ class TicketsController extends Controller
 
         return response()->json([
             'message' => 'Ticket supprime avec succes.',
+        ]);
+    }
+
+    public function removeFromProjectApi($id)
+    {
+        $user = Auth::user();
+
+        if (! $user) {
+            return response()->json([
+                'message' => 'Utilisateur non authentifie.',
+            ], 401);
+        }
+
+        $ticket = Ticket::find($id);
+
+        if (! $ticket) {
+            return response()->json([
+                'message' => 'Ticket introuvable.',
+            ], 404);
+        }
+
+        $project = $user->projects()->where('projects.id', $ticket->project_id)->first();
+
+        if (! $project) {
+            return response()->json([
+                'message' => 'Vous ne pouvez pas supprimer ce ticket de ce projet.',
+            ], 403);
+        }
+
+        if ($ticket->users()->count() > 0) {
+            return response()->json([
+                'message' => 'On ne peut pas supprimer ce ticket du projet car il y a un users associes a ce ticket.',
+            ], 422);
+        }
+
+        $ticket->delete();
+
+        return response()->json([
+            'message' => 'Ticket supprime du projet avec succes.',
         ]);
     }
 }

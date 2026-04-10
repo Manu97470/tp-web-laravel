@@ -17,6 +17,7 @@ document.addEventListener('DOMContentLoaded', function () {
             event.preventDefault();
             var idInput = form.querySelector('input[name="ticket-id"]');
             var id = idInput ? idInput.value : null;
+            var redirectUrl = form.dataset.redirectUrl;
             try {
                 var response = await fetch(form.dataset.apiDeleteUrl, {
                     method: 'DELETE',
@@ -28,6 +29,11 @@ document.addEventListener('DOMContentLoaded', function () {
 
                 if (!response.ok) {
                     throw new Error('Erreur lors de la suppression du ticket.');
+                }
+
+                if (redirectUrl) {
+                    window.location.href = redirectUrl;
+                    return;
                 }
 
                 if (id) {

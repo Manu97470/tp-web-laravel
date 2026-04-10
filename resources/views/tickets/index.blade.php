@@ -1,45 +1,47 @@
 @extends('layout.nav')
 @section('titre', "Tickets")
 @section('content')
-<div class="ticket-main-content">
-            <header class="ticket-header-actions">
+<div class="ui-page">
+            <header class="ui-page-header ui-page-header-inline">
                 <h1>Liste des Tickets</h1>
-                <button type="button" class="ticket-btn-primary" id="newTicket" onclick="document.getElementById('create-ticket-modal').showModal()">+ Nouveau Ticket</button>
-                <select class="ticket-btn-filter" id="facturableFilter">
+                <div class="ui-inline-actions">
+                <button class="ui-button" type="button" id="newTicket" onclick="document.getElementById('create-ticket-modal').showModal()">+ Nouveau Ticket</button>
+                <select class="ui-select" id="facturableFilter">
                     <option value="all">Type</option>
                     <option value="facturable">Facturable</option>
                     <option value="included">Inclus</option>
                 </select>
-                <select class="ticket-btn-filter" id="priorityFilter">
+                <select class="ui-select" id="priorityFilter">
                     <option value="all">Priorité</option>
                     <option value="low">Basse</option>
                     <option value="medium">Moyenne</option>
                     <option value="high">Haute</option>
                 </select>
-                <select class="ticket-btn-filter" id="statusFilter">
+                <select class="ui-select" id="statusFilter">
                     <option value="all">Statut</option>
                     <option value="open">Open</option>
                     <option value="closed">Closed</option>
                 </select>
-                <button type="button" class="ticket-btn-filter" id="resetFiltersBtn">Reset</button>
+                <button class="ui-button ui-button-secondary" type="button" id="resetFiltersBtn">Reset</button>
+                </div>
                 
             </header>
 
-            <dialog id="create-ticket-modal">
-                <form id="create-ticket-form" action="{{ route('api.tickets.store') }}">
+            <dialog class="ui-dialog" id="create-ticket-modal">
+                <form class="ui-form ui-dialog-card" id="create-ticket-form" action="{{ route('api.tickets.store') }}">
                     <h2>Nouveau ticket</h2>
 
-                    <div>
+                    <div class="ui-form-group">
                         <label for="ticket-title">Titre</label>
                         <input type="text" id="ticket-title" name="title" required>
                     </div>
 
-                    <div>
+                    <div class="ui-form-group">
                         <label for="ticket-description">Description</label>
                         <textarea id="ticket-description" name="description" required></textarea>
                     </div>
 
-                    <div>
+                    <div class="ui-form-group">
                         <label for="ticket-project">Projet</label>
                         <select id="ticket-project" name="project_id" required>
                             <option value="">Choisir un projet</option>
@@ -49,7 +51,7 @@
                         </select>
                     </div>
 
-                    <div>
+                    <div class="ui-form-group">
                         <label for="ticket-priority">Priorite</label>
                         <select id="ticket-priority" name="priority" required>
                             <option value="low">Low</option>
@@ -58,7 +60,7 @@
                         </select>
                     </div>
 
-                    <div>
+                    <div class="ui-form-group">
                         <label for="ticket-facturable">Facturable</label>
                         <select id="ticket-facturable" name="facturable" required>
                             <option value="1">Oui</option>
@@ -66,17 +68,17 @@
                         </select>
                     </div>
 
-                    <p id="create-ticket-message" hidden></p>
+                    <p class="ui-form-message" id="create-ticket-message" hidden></p>
 
-                    <div>
-                        <button type="button" id="close-ticket-modal">Fermer</button>
-                        <button type="submit">Creer</button>
+                    <div class="ui-form-actions">
+                        <button class="ui-button ui-button-secondary" type="button" id="close-ticket-modal">Fermer</button>
+                        <button class="ui-button" type="submit">Creer</button>
                     </div>
                 </form>
             </dialog>
 
-            <div class="ticket-card">
-                <table class="ticket-data-table">
+            <div class="ui-table-card">
+                <table class="ui-table">
                     <thead>
                         <tr>
                             <th>Titre</th>
@@ -94,18 +96,18 @@
 
                             <tr data-ticket-id="{{ $ticketObj->id }}">
                                 
-                                <td><a href="{{route('tickets.show', ['id' => $ticketObj->id])}}"><strong>{{ trim($ticketObj->title) }}</strong></a></td>
-                                <td><span class="ticket-badge {{ $ticketObj->status }}">{{ $ticketObj->status }}</span></td>
-                                <td><span class="ticket-priority {{ $ticketObj->priority }}">{{ $ticketObj->priority }}</span></td>
-                                <td><span class="ticket-tag-type {{ $ticketObj->facturable ? 'facturable' : 'included' }}">{{ $ticketObj->facturable ? 'Facturable' : 'Inclus' }}</span></td>
-                                <td><span class="ticket-time-spent">{{$ticketObj->project->title}}</span></td>
+                                <td><a class="ui-link" href="{{route('tickets.show', ['id' => $ticketObj->id])}}">{{ trim($ticketObj->title) }}</a></td>
+                                <td><span class="ui-badge">{{ $ticketObj->status }}</span></td>
+                                <td><span class="ui-badge ui-badge-secondary">{{ $ticketObj->priority }}</span></td>
+                                <td><span class="ui-badge ui-badge-light">{{ $ticketObj->facturable ? 'Facturable' : 'Inclus' }}</span></td>
+                                <td><span class="ui-muted-text">{{$ticketObj->project->title}}</span></td>
 
                                 <td>
                                     <form method="POST" {{-- action="{{ route('tickets.destroy', ['id' => $ticketObj->id]) }}" --}}data-api-delete-url="{{ route('api.tickets.destroy', ['id' => $ticketObj->id]) }}">
                                         @csrf
                                         @method('DELETE')
                                         <input type="hidden" name="ticket-id" value="{{ $ticketObj->id }}">
-                                        <button type="submit" class="ticket-btn-delete">Supprimer</button>
+                                        <button class="ui-button ui-button-danger" type="submit">Supprimer</button>
                                     </form>
                                 </td>
                             </tr>

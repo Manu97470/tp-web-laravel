@@ -12,7 +12,7 @@ if (settingsPasswordForm) {
     password_confirmation: document.querySelector('[data-error-for="password_confirmation"]'),
   };
 
-  const clearError = (fieldName) => {
+  function clearError(fieldName) {
     const errorElement = fieldErrors[fieldName];
 
     if (!errorElement) {
@@ -21,9 +21,9 @@ if (settingsPasswordForm) {
 
     errorElement.hidden = true;
     errorElement.textContent = "";
-  };
+  }
 
-  const setError = (fieldName, message) => {
+  function setError(fieldName, message) {
     const errorElement = fieldErrors[fieldName];
 
     if (!errorElement) {
@@ -32,18 +32,18 @@ if (settingsPasswordForm) {
 
     errorElement.hidden = false;
     errorElement.textContent = message;
-  };
+  }
 
-  const clearFormMessage = () => {
+  function clearFormMessage() {
     if (!formMessage) {
       return;
     }
 
     formMessage.hidden = true;
     formMessage.textContent = "";
-  };
+  }
 
-  const validateForm = () => {
+  function validateForm() {
     let isValid = true;
 
     clearError("current_password");
@@ -81,16 +81,16 @@ if (settingsPasswordForm) {
     }
 
     return isValid;
-  };
+  }
 
-  settingsPasswordForm.addEventListener("submit", (event) => {
+  settingsPasswordForm.addEventListener("submit", function (event) {
     if (!validateForm()) {
       event.preventDefault();
     }
   });
 
-  [currentPasswordInput, newPasswordInput, confirmPasswordInput].forEach((input) => {
-    input.addEventListener("input", () => {
+  [currentPasswordInput, newPasswordInput, confirmPasswordInput].forEach(function (input) {
+    input.addEventListener("input", function () {
       validateForm();
     });
   });

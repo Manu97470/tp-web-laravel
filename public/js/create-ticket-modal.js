@@ -69,12 +69,12 @@ document.addEventListener('DOMContentLoaded', function () {
 
         row.dataset.ticketId = ticket.id;
         row.innerHTML = [
-            '<td><a href="/tickets/' + ticket.id + '"><strong>' + escapeHtml(ticket.title.trim()) + '</strong></a></td>',
-            '<td><span class="ticket-badge ' + escapeHtml(ticket.status) + '">' + escapeHtml(ticket.status) + '</span></td>',
-            '<td><span class="ticket-priority ' + escapeHtml(ticket.priority) + '">' + escapeHtml(ticket.priority) + '</span></td>',
-            '<td><span class="ticket-tag-type ' + (facturable ? 'facturable' : 'included') + '">' + (facturable ? 'Facturable' : 'Inclus') + '</span></td>',
-            '<td><span class="ticket-time-spent">' + escapeHtml(projectTitle) + '</span></td>',
-            '<td><form method="POST" data-api-delete-url="' + deleteUrl + '"><input type="hidden" name="ticket-id" value="' + ticket.id + '"><button type="submit" class="ticket-btn-delete">Supprimer</button></form></td>',
+            '<td><a class="ui-link" href="/tickets/' + ticket.id + '">' + escapeHtml(ticket.title.trim()) + '</a></td>',
+            '<td><span class="ui-badge ' + escapeHtml(ticket.status) + '">' + escapeHtml(ticket.status) + '</span></td>',
+            '<td><span class="ui-badge ui-badge-secondary">' + escapeHtml(ticket.priority) + '</span></td>',
+            '<td><span class="ui-badge ui-badge-light ' + (facturable ? 'facturable' : 'included') + '">' + (facturable ? 'Facturable' : 'Inclus') + '</span></td>',
+            '<td><span class="ui-muted-text">' + escapeHtml(projectTitle) + '</span></td>',
+            '<td><form method="POST" data-api-delete-url="' + deleteUrl + '"><input type="hidden" name="ticket-id" value="' + ticket.id + '"><button type="submit" class="ui-button ui-button-danger">Supprimer</button></form></td>',
         ].join('');
 
         ticketsTableBody.appendChild(row);

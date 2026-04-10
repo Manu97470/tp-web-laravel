@@ -1,29 +1,30 @@
 @extends('layout.nav')
 @section('titre', "Tableau de bord")
 @section('content')
-<main class="dashboard-content">
-            <header>
+<main class="ui-page">
+            <header class="ui-page-header">
                 <h1>Tableau de Bord</h1>
             </header>
 
-            <section class="dashboard-stats-grid">
-                <div class="dashboard-card">
+            <section class="ui-stats-grid">
+                <div class="ui-stat-card">
                     <h3>{{$totalTickets}}</h3>
                     <p>Tickets en cours</p>
                 </div>
-                <div class="dashboard-card">
+                <div class="ui-stat-card">
                     <h3>{{$totalTickets}}</h3>
                     <p>À valider</p>
                 </div>
-                <div class="dashboard-card">
+                <div class="ui-stat-card">
                     <h3></h3>
                     <p>Temps cette semaine</p>
                 </div>
             </section>
 
-            <section class="dashboard-recent-activity">
+            <section class="ui-section">
                 <h2>Activités récentes</h2>
-                <table>
+                <div class="ui-table-card">
+                <table class="ui-table">
                     <thead>
                         <tr>
                             <th>Ticket</th>
@@ -51,6 +52,7 @@
                         @endforeach
                     </tbody>
                 </table>
+                </div>
             </section>
         </main>
 @endsection

@@ -27,5 +27,6 @@ class DatabaseSeeder extends Seeder
         ]);
         $this->call(ProjectSeeder::class);
         $this->call(TicketSeeder::class);
+        $this->call(ProjectUserSeeder::class);
     }
 }

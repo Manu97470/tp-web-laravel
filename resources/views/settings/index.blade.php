@@ -1,26 +1,26 @@
 @extends('layout.nav')
 @section('titre', "Parametres")
 @section('content')
-<div>
-    <header>
+<div class="ui-page">
+    <header class="ui-page-header">
         <h1>Parametres du compte</h1>
     </header>
 
-    <section>
+    <section class="ui-section">
         <h2>Informations de l utilisateur</h2>
-        <p><strong>Nom :</strong> {{ Auth::user()->name }}</p>
-        <p><strong>Email :</strong> {{ Auth::user()->email }}</p>
-        <p><strong>ID :</strong> {{ Auth::user()->id }}</p>
+        <p class="ui-info-line"><strong>Nom :</strong> {{ Auth::user()->name }}</p>
+        <p class="ui-info-line"><strong>Email :</strong> {{ Auth::user()->email }}</p>
+        <p class="ui-info-line"><strong>ID :</strong> {{ Auth::user()->id }}</p>
     </section>
 
-    <section>
+    <section class="ui-section">
         <h2>Changer le mot de passe</h2>
 
-        <form method="POST" action="{{ route('settings.password.update') }}" id="settings-password-form" novalidate>
+        <form class="ui-form" method="POST" action="{{ route('settings.password.update') }}" id="settings-password-form" novalidate>
             @csrf
             @method('PUT')
 
-            <div>
+            <div class="ui-form-group">
                 <label for="current_password">Mot de passe actuel</label>
                 <input
                     type="password"
@@ -29,13 +29,13 @@
                     autocomplete="current-password"
                     required
                 >
-                <p data-error-for="current_password" hidden></p>
+                <p class="ui-form-message" data-error-for="current_password" hidden></p>
                 @error('current_password', 'updatePassword')
-                    <p>{{ $message }}</p>
+                    <p class="ui-form-message">{{ $message }}</p>
                 @enderror
             </div>
 
-            <div>
+            <div class="ui-form-group">
                 <label for="password">Nouveau mot de passe</label>
                 <input
                     type="password"
@@ -44,13 +44,13 @@
                     autocomplete="new-password"
                     required
                 >
-                <p data-error-for="password" hidden></p>
+                <p class="ui-form-message" data-error-for="password" hidden></p>
                 @error('password', 'updatePassword')
-                    <p>{{ $message }}</p>
+                    <p class="ui-form-message">{{ $message }}</p>
                 @enderror
             </div>
 
-            <div>
+            <div class="ui-form-group">
                 <label for="password_confirmation">Confirmation du nouveau mot de passe</label>
                 <input
                     type="password"
@@ -59,19 +59,21 @@
                     autocomplete="new-password"
                     required
                 >
-                <p data-error-for="password_confirmation" hidden></p>
+                <p class="ui-form-message" data-error-for="password_confirmation" hidden></p>
                 @error('password_confirmation', 'updatePassword')
-                    <p>{{ $message }}</p>
+                    <p class="ui-form-message">{{ $message }}</p>
                 @enderror
             </div>
 
-            <p id="settings-password-form-message" hidden></p>
+            <p class="ui-form-message" id="settings-password-form-message" hidden></p>
 
             @if (session('status') === 'password-updated')
-                <p>Mot de passe mis a jour.</p>
+                <p class="ui-success-message">Mot de passe mis a jour.</p>
             @endif
 
-            <button type="submit">Mettre a jour le mot de passe</button>
+            <div class="ui-form-actions">
+                <button class="ui-button" type="submit">Mettre a jour le mot de passe</button>
+            </div>
         </form>
     </section>
 </div>
