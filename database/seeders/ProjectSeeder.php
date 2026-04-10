@@ -7,7 +7,6 @@ use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use App\Models\Project;
 
-
 class ProjectSeeder extends Seeder
 {
     /**
@@ -39,10 +38,15 @@ class ProjectSeeder extends Seeder
             ],
         ];
         
-        foreach ($projects as $project) {
+        foreach ($projects as $index => $project) {
             $new_project = Project::create($project);
-            $new_project->users()->attach(random_int(11,12));
+
+            if ($index === 1) {
+                $new_project->users()->attach([11, 12]);
+                continue;
+            }
+
+            $new_project->users()->attach(11);
         }
-        
     }
 }

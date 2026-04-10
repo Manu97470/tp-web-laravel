@@ -1,14 +1,24 @@
 a faire :
- - faire la maj de l'affichage en js pour l'ajout de ticket
- - mettre un onglet ticket dans le detail des projets 
  - faire le css du nouveau form en modal
- - faire les filtre en js avec l'api
+ - faire en sorte de quitter un projet
  - mettre en place sanctum pour sécuriser les routes api
  - refaire tous le css
- - faire la page paramètre
+
+
  - *comprendre le js pour les modales*
 
 
 finis : 
+ - faire la page paramètre
+ - faire les filtre en js avec l'api
+ - mettre un onglet ticket dans le detail des projets 
+ - mettre en place la route pour afficher les detail d'un projet
+ - faire l'edit des tickets en js avec l'api
+ - faire la maj de l'affichage en js pour l'ajout de ticket
  - création tickets avec api sans maj de l'affichage
  - delete tickets avec la mise a jour de l'affichage en js 
+
+
+ a verif : 
+  - project-tickets.js pour l'affichage des tickets
+  - les routes api tickets

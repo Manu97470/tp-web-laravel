@@ -137,6 +137,22 @@ class TicketsController extends Controller
 
         $ticketsQuery = $user->tickets()->with('project');
 
+        if ($request->has('project_id')) {
+            $projectId = $request->query('project_id');
+
+            if (is_numeric($projectId)) {
+                $project = $user->projects()->where('projects.id', (int) $projectId)->first();
+
+                if (! $project) {
+                    return response()->json([
+                        'message' => 'Projet introuvable.',
+                    ], 404);
+                }
+
+                $ticketsQuery->where('project_id', $project->id);
+            }
+        }
+
         if ($request->has('facturable')) {
             $facturableValue = $request->query('facturable');
 
@@ -163,6 +179,40 @@ class TicketsController extends Controller
 
         return response()->json([
             'tickets' => $ticketsQuery->get(),
+        ]);
+    }
+
+    public function updateApi(Request $request, $id)
+    {
+        $user = Auth::user();
+
+        if (! $user) {
+            return response()->json([
+                'message' => 'Utilisateur non authentifie.',
+            ], 401);
+        }
+
+        $ticket = $user->tickets()->where('tickets.id', $id)->first();
+
+        if (! $ticket) {
+            return response()->json([
+                'message' => 'Ticket introuvable.',
+            ], 404);
+        }
+
+        $validatedData = $request->validate([
+            'title' => 'required|string|max:255',
+            'description' => 'required|string',
+            'priority' => 'required|in:low,medium,high',
+            'status' => 'required|in:open,in_progress,closed',
+            'facturable' => 'required|boolean',
+        ]);
+
+        $ticket->update($validatedData);
+
+        return response()->json([
+            'message' => 'Ticket modifie avec succes.',
+            'ticket' => $ticket,
         ]);
     }
 

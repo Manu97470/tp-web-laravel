@@ -3,8 +3,9 @@
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\ProfileController;
-use App\Http\Controllers\TicketsController;
 use App\Http\Controllers\ProjectsController;
+use App\Http\Controllers\SettingsController;
+use App\Http\Controllers\TicketsController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -31,4 +32,7 @@ Route::middleware('auth')->group(function () {
     Route::put('/tickets/{id}', [TicketsController::class, 'update'])->name('tickets.update');
     Route::post('/tickets/create', [TicketsController::class, 'store'])->name('tickets.store');
     Route::get('/projects', [ProjectsController::class, 'index'])->name('projects.index');
+    Route::get('/projects/{id}', [ProjectsController::class, 'show'])->name('projects.show');
+    Route::get('/settings', [SettingsController::class, 'index'])->name('settings.index');
+    Route::put('/settings/password', [SettingsController::class, 'updatePassword'])->name('settings.password.update');
 });

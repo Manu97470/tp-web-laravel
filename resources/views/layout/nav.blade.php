@@ -16,7 +16,7 @@
                 <li><a href="{{ route('dashboard.index') }}" class="active">Tableau de bord</a></li>
                 <li><a href="{{ route('projects.index') }}">Mes Projets</a></li>
                 <li><a href="{{ route('tickets.index') }}">Tickets</a></li>
-                <li><a href="{{-- route('settings') --}}" class="settings-link">Paramètres</a></li>
+                <li><a href="{{ route('settings.index') }}" class="settings-link">Paramètres</a></li>
             </ul>
 
             <div class="user-info">
