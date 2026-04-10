@@ -14,6 +14,9 @@ Ce repo contient le tp web du cours *Developpement Application Web*
 #### Projet
     - Création
     - Lecture
+    - on peut quitter un projet
+    - on peut joindre un ticket qui n'est pas associé à l'user actuel.
+    - on peut supprimer les tickets qui n'ont pas d'users associés
 
 #### Utilisateur
     - Connexion
